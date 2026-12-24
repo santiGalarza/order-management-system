@@ -3,7 +3,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-7-red?logo=redis&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-JUnit5%20%7C%20Mockito%20%7C%20Testcontainers-25A162?logo=junit5&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-JUnit6%20%7C%20Mockito%20%7C%20Testcontainers-25A162?logo=junit5&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 [🇬🇧 English](README.md) | [🇦🇷 Español](README.es.md)
@@ -42,7 +42,7 @@ Backend para la gestión de productos, categorías y órdenes de compra, con aut
 - Migraciones de base de datos con Flyway
 - Entorno reproducible con Docker Compose
 - Documentación OpenAPI (SpringDoc + ReDoc)
-- Testeado en las capas de dominio, servicio y repositorio con JUnit 5, Mockito y Testcontainers
+- Testeado en las capas de dominio, servicio y repositorio con JUnit 6, Mockito y Testcontainers
 
 ## ¿Por Qué Este Proyecto?
 
@@ -121,7 +121,7 @@ El modelo de permisos y la matriz de estados de orden están ambos externalizado
 | Contenedores   | Docker Compose               |
 | Seguridad      | JWT                          |
 | Mapeo          | MapStruct                    |
-| Testing        | JUnit 5, Mockito, Testcontainers |
+| Testing        | JUnit 6, Mockito, Testcontainers |
 | Documentación  | SpringDoc OpenAPI + ReDoc     |
 
 ## API
@@ -179,7 +179,7 @@ El proyecto está testeado en varias capas, no solo en el camino feliz:
 
 - **Tests de dominio** cubren la lógica de las entidades de forma aislada (`Order`, `Item`, `Product`), sin necesidad de contexto de Spring.
 - **Tests de utilidades de seguridad** cubren la generación, validación y expiración de JWT (`JwtUtil`), y el hasheo de refresh tokens (`TokenHasher`).
-- **Tests de la capa de servicio** usan JUnit 5 y Mockito para cubrir la lógica de negocio y sus ramificaciones de forma aislada, incluyendo los flujos de autenticación, la rotación y detección de reuso de refresh tokens, y la gestión de órdenes y usuarios.
+- **Tests de la capa de servicio** usan JUnit 6 y Mockito para cubrir la lógica de negocio y sus ramificaciones de forma aislada, incluyendo los flujos de autenticación, la rotación y detección de reuso de refresh tokens, y la gestión de órdenes y usuarios.
 - **Tests de la capa de repositorio** corren contra una instancia real de PostgreSQL mediante Testcontainers en lugar de una base de datos en memoria, así se ejercitan tanto el comportamiento específico de Postgres como las migraciones de Flyway de la misma forma en que corren en producción.
 
 Para correr la suite automatizada:

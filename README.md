@@ -3,7 +3,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-7-red?logo=redis&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-JUnit5%20%7C%20Mockito%20%7C%20Testcontainers-25A162?logo=junit5&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-JUnit6%20%7C%20Mockito%20%7C%20Testcontainers-25A162?logo=junit5&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 [🇬🇧 English](README.md) | [🇦🇷 Español](README.es.md)
@@ -42,7 +42,7 @@ A backend for managing products, categories, and purchase orders, with JWT authe
 - Flyway Database Migrations
 - Docker Compose Environment
 - OpenAPI Documentation (SpringDoc + ReDoc)
-- Tested across domain, service, and repository layers with JUnit 5, Mockito, and Testcontainers
+- Tested across domain, service, and repository layers with JUnit 6, Mockito, and Testcontainers
 
 ## Why This Project
 
@@ -120,7 +120,7 @@ The permission model and the order status matrix are both externalized as data r
 | Containers     | Docker Compose                |
 | Security       | JWT                           |
 | Mapping        | MapStruct                     |
-| Testing        | JUnit 5, Mockito, Testcontainers |
+| Testing        | JUnit 6, Mockito, Testcontainers |
 | Documentation  | SpringDoc OpenAPI + ReDoc       |
 
 ## API
@@ -178,7 +178,7 @@ The project is tested at multiple layers, not just the happy path:
 
 - **Domain tests** cover entity logic in isolation (`Order`, `Item`, `Product`), no Spring context required.
 - **Security utility tests** cover JWT generation, validation, and expiry (`JwtUtil`), and refresh token hashing (`TokenHasher`).
-- **Service layer tests** use JUnit 5 and Mockito to cover business logic and branching in isolation, including authentication flows, refresh token rotation and reuse detection, and order and user management.
+- **Service layer tests** use JUnit 6 and Mockito to cover business logic and branching in isolation, including authentication flows, refresh token rotation and reuse detection, and order and user management.
 - **Repository layer tests** run against a real PostgreSQL instance via Testcontainers rather than an in-memory database, so Postgres specific behavior and Flyway migrations are exercised the same way they run in production.
 
 Run the automated suite with:
